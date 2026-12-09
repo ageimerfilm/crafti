@@ -3530,6 +3530,30 @@ async function saveFile(filename, data){
 }
 
 /* ---------- export lined PDF ---------- */
+/* PDF text that the standard fonts (WinAnsi) can encode */
+const PDF_CP1252 = new Set([...'€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ'].map(c => c.codePointAt(0)));
+const PDF_MAP = {'‐': '-', '‑': '-', '‒': '-', '―': '—', '−': '-', '′': "'", '″': '"', '‘': '‘', '‛': "'", '‟': '"', '←': '<-', '→': '->', '⇒': '=>', '≤': '<=', '≥': '>=', '≠': '!=', '✓': 'v', '✔': 'v', '✗': 'x', '✕': 'x', '­': '', '​': '', '‌': '', '‍': '', '﻿': '', ' ': ' ', ' ': ' ', ' ': ' ', ' ': ' ', ' ': ' ', ' ': ' ', ' ': ' ', ' ': ' ', '　': ' '};
+function pdfSafeText(t){
+  if (t == null) return t;
+  t = String(t);
+  if (/^[\x20-\x7E\n]*$/.test(t)) return t;
+  let out = '';
+  for (const ch of t.replace(/\r\n?/g, '\n').replace(/\t/g, ' ')){
+    const c = ch.codePointAt(0);
+    if (ch === '\n' || (c >= 0x20 && c <= 0x7E) || (c >= 0xA0 && c <= 0xFF) || PDF_CP1252.has(c)){ out += ch; continue; }
+    if (ch in PDF_MAP){ out += PDF_MAP[ch]; continue; }
+    if (c < 0x20 || (c >= 0x7F && c < 0xA0)){ out += ' '; continue; }
+    const base = ch.normalize('NFKD').replace(/[̀-ͯ]/g, '');
+    out += [...base].every(b => { const k = b.codePointAt(0); return (k >= 0x20 && k <= 0x7E) || (k >= 0xA0 && k <= 0xFF) || PDF_CP1252.has(k); }) && base ? base : (/\p{Extended_Pictographic}/u.test(ch) ? '' : '?');
+  }
+  return out;
+}
+if (window.PDFLib && !PDFLib.PDFPage.prototype.__safe){
+  const P = PDFLib.PDFPage.prototype, d = P.drawText; P.drawText = function(t, o){ return d.call(this, pdfSafeText(t), o); }; P.__safe = 1;
+  const F = PDFLib.PDFFont.prototype, w = F.widthOfTextAtSize, e = F.encodeText;
+  F.widthOfTextAtSize = function(t, z){ return w.call(this, pdfSafeText(t), z); };
+  F.encodeText = function(t){ return e.call(this, pdfSafeText(t)); };
+}
 function hexRgb(h){ const n = parseInt(h.slice(1), 16); return PDFLib.rgb((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); }
 async function exportPdf(kind){
   if (!S.bytes){ toast('Open a script first.'); return; }
@@ -15035,6 +15059,7 @@ document.addEventListener('keydown', e => {
 const EDITION = 'pro';
 /* version number and what's new; newest first */
 const APP_LOG = EDITION === 'pro' ? [
+  ['6.31', 'December 9, 2026', ['Fixed: exporting a PDF (like the lined script) no longer fails with “WinAnsi cannot encode” when a script or a field holds a tab, an emoji or another unusual character. Those characters are swapped for the closest plain ones in the PDF']],
   ['6.30', 'November 25, 2026', ['Lining works on a phone: with the Line tool, tap the first line a shot covers, then the last one (it can be on a later page). One finger always scrolls the script, and two fingers zoom it', 'Lining on a phone: tap a line to open its setup in a panel at the bottom, with buttons to move the line, its start or its end one text line at a time. Handles are bigger, and Go to scene jumps straight to a scene', 'Fixed: on phones, the phase bar stays at the very bottom of the screen on every page, including short ones like Reviews, Background and Continuity photos, and pages no longer bounce when you scroll past the top']],
   ['6.29', 'November 25, 2026', ["On phones, the phases sit in a bar at the bottom of the screen, like most phone apps, and each page's tabs scroll sideways in one row", "On phones, a page's downloads (call sheets, reports, CSV files) are gathered behind the Share button at the top, so pages are shorter", 'On phones, tables read as cards: each row is a card with its column names beside the values, so nothing needs sideways scrolling', 'New: On set mode, for phones and tablets. In Production, tap On set for four big pages: Today, Set log, Walkies and Photos, with Action and Cut pinned at the bottom of the Set log', "On set mode keeps the screen awake while it's open, and its Night button dims the pages for night shoots. It stays on until you tap Exit, even if you reload"]],
   ['6.28', 'November 25, 2026', ['A cleaner, more consistent look: the header is now one row on computers and stays put on phones, so every phase is a tap away', 'Script’s tools (Open script PDF, Lists, Export PDF) now show only in the Script phase', 'One main button per page, in blue; downloads are plain buttons, so the thing you came to do stands out. Tabs and filters share one selected style', 'Easier to read: no text under 12 points, and fewer colors and corner shapes, so pages match each other', 'On phones and tablets, every button, tab and field is big enough for a fingertip', 'The sample project message is one line, with an × to hide it']],
