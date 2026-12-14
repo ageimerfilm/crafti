@@ -1021,14 +1021,14 @@ table.dcr tr.grp td{background:#F7F8FA;font:600 12px var(--f-ui);letter-spacing:
 .bkmain{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;max-width:1240px;align-items:start}.bkstage{background:#fff;border-radius:10px;box-shadow:var(--shadow);overflow:hidden}.bksvg{display:block;width:100%;height:auto;touch-action:none;user-select:none}.bksvg.tool-select .bkit{cursor:move}.bksvg:not(.tool-select){cursor:crosshair}.bkit.bksel>*:not(text){filter:drop-shadow(0 0 3px rgba(59,130,246,.9))}
 .bkprops{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px;display:grid;gap:8px;font-size:13px}.bkprops h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em}.bklist{display:grid;gap:4px}.bklist .done{color:var(--muted)}.bkcols{display:flex;flex-wrap:wrap;gap:6px}.bkcols button{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--rule);cursor:pointer}.bkcols button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 @media (max-width:900px){.bkmain{grid-template-columns:1fr}}
-.aniwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}.aniwrap .anistage{max-height:min(40vh,calc(100vh - 560px));min-height:150px;max-width:calc(max(150px,min(40vh,100vh - 560px)) * var(--ar))}.anistage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aniwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start}.aniwrap .anistage{max-height:min(40vh,calc(100vh - 610px));min-height:150px;max-width:calc(max(150px,min(40vh,100vh - 610px)) * var(--ar))}.anistage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .anibinw{display:flex;flex-direction:column;min-width:0}.anihint{font-size:12px;margin:0 0 6px}.anibin{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:32vh;overflow:auto;padding-right:2px}
 .anibi{position:relative;cursor:pointer;border:2px solid transparent;border-radius:6px;background:var(--panel);padding:3px}.anibi:hover{border-color:var(--accent)}.anibi .anith{max-height:none}
 .aninum{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.72);color:#fff;font:700 12px/1 var(--f-data);padding:3px 5px;border-radius:4px}
 .aniswap{position:absolute;right:6px;top:6px;border:0;border-radius:4px;background:var(--brand);color:var(--brand-ink,#fff);font:700 13px/1 Arial;padding:4px 6px;cursor:pointer}
 .anirecdot{position:absolute;right:10px;top:8px;color:#fff;background:#C8302C;font:700 11px Arial;padding:3px 8px;border-radius:10px}.btn.anirecon,.animinib.anirecon{background:#C8302C;color:#fff;border-color:#C8302C}
 .anictl{flex-wrap:wrap}.anizoom{display:inline-flex;gap:2px}.anizoom .btn{min-width:34px;padding:0 8px}.aniio{font:600 12px var(--f-data);background:var(--accent-soft);border-radius:12px;padding:3px 4px 3px 10px;display:inline-flex;align-items:center;gap:4px}
-.anitlw{display:grid;grid-template-columns:190px minmax(0,1fr);border-radius:6px;overflow-x:hidden;overflow-y:auto;max-height:max(180px,min(334px,calc(100vh - 470px)));background:#1B1916;overscroll-behavior:contain}
+.anitlw{display:grid;grid-template-columns:190px minmax(0,1fr);border-radius:6px;overflow-x:hidden;overflow-y:auto;max-height:max(180px,min(384px,calc(100vh - 470px)));background:#1B1916;overscroll-behavior:contain}
 .anihd{position:relative;background:#262320;border-right:1px solid #3A3631}.anihr{position:absolute;left:0;right:0;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 6px;color:#E6DCD0;font-size:12px;box-sizing:border-box}.anihr b{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#CFC4B7}
 .anihr:not(.anitk){flex-direction:row;align-items:center;justify-content:space-between}.anitk{gap:2px}.anitkr{display:flex;gap:3px;align-items:center;height:20px}.anitkr b{min-width:58px}.anitk input[type=range]{width:54px;height:12px;margin:0 0 0 auto;accent-color:#3B82F6}
 .anims{border:1px solid #5A544D;background:transparent;color:#CFC4B7;font:700 10px/1 Arial;border-radius:4px;padding:3px 5px;cursor:pointer}.anims.on{background:#3B82F6;border-color:#3B82F6;color:#fff}
@@ -1036,7 +1036,7 @@ table.dcr tr.grp td{background:#F7F8FA;font:600 12px var(--f-ui);letter-spacing:
 .anitk.anidroptk{box-shadow:inset 3px 0 0 #3B82F6;background:#3A332C}
 .anifile{display:inline-flex;align-items:center;height:20px;padding:0 6px;flex:none}.anifile:focus-within{outline:2px solid #E6DCD0;outline-offset:1px}
 .aniadd{font-size:12px;height:20px;width:100%;min-width:0;flex:1 1 auto;padding:0 2px;background:#3A3631;color:#E6DCD0;border:1px solid #5A544D;border-radius:4px}
-.anitl{position:relative;overflow-x:auto;overflow-y:hidden;user-select:none;touch-action:pan-x pan-y}.anitli{position:relative;cursor:text;background:linear-gradient(#1B1916 0 22px,#1E1B24 22px 58px,#211E1B 58px 132px,#1B1916 132px 162px,#211E1B 162px 212px,#1E1C19 212px 262px,#211E1B 262px 312px,#1B1916 312px)}
+.anitl{position:relative;overflow-x:auto;overflow-y:hidden;user-select:none;touch-action:pan-x pan-y}.anitli{position:relative;cursor:text;background:linear-gradient(#1B1916 0 22px,#1E1B24 22px 58px,#211E1B 58px 132px,#1B1916 132px 162px,#211E1B 162px 212px,#211E1B 212px 262px,#1E1C19 262px 312px,#211E1B 312px 362px,#1B1916 362px)}
 .aniruler{position:absolute;left:0;right:0;top:0;border-bottom:1px solid #3A3631}.anitick{position:absolute;top:3px;font:600 12px var(--f-data);color:#A39A90;padding-left:3px;border-left:1px solid #4A453F;height:14px;white-space:nowrap}.aniior{position:absolute;top:0;bottom:0;background:rgba(59,130,246,.28);pointer-events:none}
 .anicl{position:absolute;background:#3A3631 center/cover no-repeat;border:1px solid #000;border-radius:4px;overflow:hidden;cursor:grab;box-sizing:border-box}
 .anicl b{position:absolute;left:3px;top:3px;background:rgba(0,0,0,.72);color:#fff;font:600 11px/1.2 Arial;padding:1px 4px;border-radius:4px;white-space:nowrap;z-index:1}.anicl .anitt{position:absolute;left:4px;bottom:4px;right:10px;color:#fff;font:italic 11px Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1776,6 +1776,8 @@ body.onset.night .work,body.onset.night .sched,body.onset.night #prod{background
   #lineTools .seg kbd,#lineTools .seg .k{display:none}
   .lnnudge .btn{width:44px;padding:0;justify-content:center;font-size:18px}
 }
+.aniempty{position:absolute;left:8px;right:8px;display:flex;align-items:center;padding:0 12px;color:#A99F92;font-size:12px;border:1px dashed #4A443D;border-radius:6px;pointer-events:none}
+.anitk .anitkr b{white-space:nowrap}.anitk input[type=range]{width:44px}
 </style>
 
 <div class="app">
@@ -15059,6 +15061,7 @@ document.addEventListener('keydown', e => {
 const EDITION = 'pro';
 /* version number and what's new; newest first */
 const APP_LOG = EDITION === 'pro' ? [
+  ['6.32', 'December 14, 2026', ['Animatic: a new animatic now starts with an empty timeline instead of every storyboard frame laid out in order. Click shots to add them, or press Record cuts and click shots as the dialogue plays. Start over from the storyboard still lays them all out if you want that', 'Animatic: a second Dialogue track under the first, with its own volume, mute, solo, files and mic recording. Drag a sound clip up or down to move it between tracks; both go out as their own tracks in Export for editing']],
   ['6.31', 'December 9, 2026', ['Fixed: exporting a PDF (like the lined script) no longer fails with “WinAnsi cannot encode” when a script or a field holds a tab, an emoji or another unusual character. Those characters are swapped for the closest plain ones in the PDF']],
   ['6.30', 'November 25, 2026', ['Lining works on a phone: with the Line tool, tap the first line a shot covers, then the last one (it can be on a later page). One finger always scrolls the script, and two fingers zoom it', 'Lining on a phone: tap a line to open its setup in a panel at the bottom, with buttons to move the line, its start or its end one text line at a time. Handles are bigger, and Go to scene jumps straight to a scene', 'Fixed: on phones, the phase bar stays at the very bottom of the screen on every page, including short ones like Reviews, Background and Continuity photos, and pages no longer bounce when you scroll past the top']],
   ['6.29', 'November 25, 2026', ["On phones, the phases sit in a bar at the bottom of the screen, like most phone apps, and each page's tabs scroll sideways in one row", "On phones, a page's downloads (call sheets, reports, CSV files) are gathered behind the Share button at the top, so pages are shorter", 'On phones, tables read as cards: each row is a card with its column names beside the values, so nothing needs sideways scrolling', 'New: On set mode, for phones and tablets. In Production, tap On set for four big pages: Today, Set log, Walkies and Photos, with Action and Cut pinned at the bottom of the Set log', "On set mode keeps the screen awake while it's open, and its Night button dims the pages for night shoots. It stays on until you tap Exit, even if you reload"]],
@@ -15484,13 +15487,13 @@ document.addEventListener('keydown', e => { const m = $('#verModal'); if (e.key 
    markers that become Pre-viz notes, and an export for Premiere, Resolve and Final Cut ---------- */
 const ANI = {t: 0, playing: false, rate: 1, raf: 0, clock: null, srcs: new Map(), imgs: new Map(), bufs: new Map(), peaks: new Map(), live: [], ac: null,
   exporting: false, labels: true, subs: true, sel: null, rec: null, mic: null, bin: '', fx: null, snap: true};
-const ANI_TK = [['dlg', 'Dialogue'], ['mus', 'Music'], ['sfx', 'Effects']];
+const ANI_TK = [['dlg', 'Dialogue'], ['dlg2', 'Dialogue 2'], ['mus', 'Music'], ['sfx', 'Effects']];
 const ANI_MOVES = [['auto', 'Auto (from the setup’s Movement)'], ['none', 'None'], ['in', 'Push in'], ['out', 'Pull out'], ['left', 'Pan left'], ['right', 'Pan right'], ['up', 'Tilt up'], ['down', 'Tilt down']];
 const ANI_MOVE_FROM = {'Push in': 'in', Dolly: 'in', Steadicam: 'in', 'Pull out': 'out', Pan: 'right', Truck: 'right', Track: 'right', Arc: 'right', Tilt: 'up', Pedestal: 'up', Crane: 'up'};
 function aniSuMove(su){ const m = su && ANI_MOVE_FROM[su.move]; if (!m) return ''; const d = moveDir(su); return d === 'Left' ? 'left' : d === 'Right' ? 'right' : d === 'Up' ? 'up' : d === 'Down' ? 'down' : d === 'Out' ? 'out' : d === 'In' ? 'in' : m; }
 const ANI_TIN = [['', 'Cut'], ['dis', 'Dissolve'], ['black', 'Dip to black']];
 // rows on the timeline, in px from the top
-const ANI_ROW = {ruler: [0, 20], ov: [22, 34], v: [60, 70], cc: [134, 26], dlg: [164, 46], mus: [214, 46], sfx: [264, 46]}, ANI_H = 314;
+const ANI_ROW = {ruler: [0, 20], ov: [22, 34], v: [60, 70], cc: [134, 26], dlg: [164, 46], dlg2: [214, 46], mus: [264, 46], sfx: [314, 46]}, ANI_H = 364;
 const ANI_OVPOS = [['br', 'Bottom right'], ['bl', 'Bottom left'], ['tr', 'Top right'], ['tl', 'Top left'], ['c', 'Center'], ['custom', 'Where I put it']];
 const ANI_TXST = [['lower', 'Lower third'], ['center', 'Center'], ['top', 'Top']];
 function aniSt(){
@@ -15640,7 +15643,7 @@ function aniOpen(){
   if (!S.setups.length){ toast('Draw coverage lines in Lining first; each setup becomes a storyboard frame.'); return; }
   let m = $('#aniModal'); if (!m){ m = document.createElement('div'); m.id = 'aniModal'; m.className = 'modal'; m.hidden = true; document.body.append(m); aniWire(m); }
   const A = aniSt(); ANI.fx = aniFrames();
-  if (!A.cuts.length && !A.started){ A.cuts = aniDefaultCuts(); A.started = true; persist(); }
+  if (!A.cuts.length && !A.started){ A.started = true; persist(); }
   ANI.t = 0; ANI.sel = null; aniDraw(); m.hidden = false;
   aniLoadSounds().then(() => { persist(); aniDraw(); });
   aniPreload(aniSeq()).then(n => { if (n) aniShow(); });
@@ -15688,7 +15691,7 @@ function aniDraw(){
           <div class="aniruler" style="height:${ANI_ROW.ruler[1]}px">${aniTicks(len + 6, z)}${A.io ? `<div class="aniior" style="left:${A.io.in * z}px;width:${Math.max(2, (A.io.out - A.io.in) * z)}px"></div>` : ''}</div>
           ${A.marks.map(k => `<div class="animk${aniSelOf('mk') === k.id ? ' sel' : ''}" data-animk="${k.id}" style="left:${(+k.t * z).toFixed(1)}px" title="${esc(k.text || 'Marker')}"></div>`).join('')}
           ${pvMarks.map(n => `<div class="animk pv" style="left:${(n.t * z).toFixed(1)}px" title="Pre-viz note: ${esc(n.text)}"></div>`).join('')}
-          ${seq.map(s => aniClipHtml(s, z)).join('')}
+          ${seq.map(s => aniClipHtml(s, z)).join('')}${seq.length ? '' : `<div class="aniempty" style="top:${ANI_ROW.v[0]}px;height:${ANI_ROW.v[1]}px">Click a shot on the right to put it on the picture track, or press Record cuts and click shots as the dialogue plays.</div>`}
           ${A.ovs.map(o => `<div class="aniov${aniSelOf('ov') === o.id ? ' sel' : ''}${o.kind === 'text' ? ' txt' : ''}${A.trk.ov.hide ? ' off' : ''}" data-aniov="${o.id}" style="left:${(+o.at * z).toFixed(1)}px;width:${Math.max(3, +o.dur * z - 1).toFixed(1)}px;top:${ANI_ROW.ov[0]}px;height:${ANI_ROW.ov[1]}px" title="${esc(aniOvName(o))}"><span class="aniel" data-aniedge="ov|${o.id}|l"></span><b>${o.kind === 'text' ? 'T ' : '▣ '}${esc(aniOvName(o))}</b><span class="anier" data-aniedge="ov|${o.id}|r"></span></div>`).join('')}
           ${A.caps.map(c => `<div class="anicc${aniSelOf('cap') === c.id ? ' sel' : ''}" data-anicc="${c.id}" style="left:${(+c.t * z).toFixed(1)}px;width:${Math.max(3, +c.dur * z - 1).toFixed(1)}px;top:${ANI_ROW.cc[0]}px;height:${ANI_ROW.cc[1]}px" title="${esc(c.text)}"><span class="aniel" data-aniedge="cap|${c.id}|l"></span>${esc(c.text)}<span class="anier" data-aniedge="cap|${c.id}|r"></span></div>`).join('')}
           ${A.clips.map(c => { const d = aniClipDur(c), T = ANI_ROW[c.tk] || ANI_ROW.dlg, fi = Math.min(+c.fi || 0, d), fo = Math.min(+c.fo || 0, d);
@@ -15859,7 +15862,7 @@ function aniCapsFromScript(){
   const A = aniSt(), seq = aniSeq(), sp = pxSpeeches(); if (!sp.length){ toast('No dialogue found in the script to make captions from.'); return; }
   const groups = [], seen = new Set(); seq.forEach(s => { const n = s.x ? s.x.i.num : null; const g = groups[groups.length - 1]; if (g && g.num === n) g.end = s.start + s.dur; else groups.push({num: n, start: s.start, end: s.start + s.dur}); });
   const len = aniLen(), env = new Float32Array(Math.ceil(len * 100) + 1);
-  A.clips.filter(c => c.tk === 'dlg').forEach(c => { const pk = ANI.peaks.get(c.src); if (!pk) return; const a = Math.round((+c.at || 0) * 100), off = Math.round((+c.in || 0) * 100), n = Math.round(aniClipDur(c) * 100); for (let i = 0; i < n && a + i < env.length; i++){ const v = pk[off + i] || 0; if (v > env[a + i]) env[a + i] = v; } });
+  A.clips.filter(c => c.tk === 'dlg' || c.tk === 'dlg2').forEach(c => { const pk = ANI.peaks.get(c.src); if (!pk) return; const a = Math.round((+c.at || 0) * 100), off = Math.round((+c.in || 0) * 100), n = Math.round(aniClipDur(c) * 100); for (let i = 0; i < n && a + i < env.length; i++){ const v = pk[off + i] || 0; if (v > env[a + i]) env[a + i] = v; } });
   const gaps = []; let run = 0; for (let i = 0; i < env.length; i++){ if (env[i] < .08) run++; else { if (run >= 25) gaps.push((i - run / 2) / 100); run = 0; } }
   const hasDlg = env.some(v => v > .08), caps = [];
   groups.forEach(g => { if (!g.num || seen.has(g.num)) return; seen.add(g.num); const xs = sp.filter(q => q.scene === g.num); if (!xs.length) return;
@@ -15941,7 +15944,7 @@ async function aniXmlExport(){
   // Final Cut Pro: FCPXML 1.9, stills on the main storyline, sound as connected clips below
   const fd = ntsc ? `1001/${tb * 1000}s` : `1/${tb}s`, RT = f => ntsc ? `${f * 1001}/${tb * 1000}s` : `${f}/${tb}s`;
   const assets = [...pics.values(), ...ovPic.values()].map(p => `<asset id="${p.id}" name="${X2(p.name)}" start="0s" duration="0s" hasVideo="1" format="r1" videoSources="1"><media-rep kind="original-media" src="media/${encodeURIComponent(p.name)}"/></asset>`).join('') + [...snds.values()].map(s => `<asset id="${s.id}" name="${X2(s.name)}" start="0s" duration="${RT(F(s.dur))}" hasAudio="1" audioSources="1" audioChannels="${s.ch}" audioRate="${s.sr}"><media-rep kind="original-media" src="media/${encodeURIComponent(s.name)}"/></asset>`).join('');
-  const lane = {dlg: -1, mus: -2, sfx: -3};
+  const lane = {dlg: -1, dlg2: -2, mus: -3, sfx: -4};
   const spine = seq.map(s => { const st = F(s.start), d = F(s.start + s.dur) - st;
     const conn = clips.filter(c => { const a = F(+c.at || 0); return a >= st && a < st + d; }).map(c => { const S2 = snds.get(c.src), a = F(+c.at || 0); return `<asset-clip ref="${S2.id}" lane="${lane[c.tk]}" offset="${RT(a - st)}" name="${X2(aniSrcName(c.src))}" start="${RT(F(+c.in || 0))}" duration="${RT(F(aniClipDur(c)))}" audioRole="${c.tk === 'mus' ? 'music' : c.tk === 'sfx' ? 'effects' : 'dialogue'}"/>`; }).join('');
     const ovc = ovs.filter(o => { const a = F(+o.at); return a >= st && a < st + d; }).map(o => `<video ref="${ovPic.get(o.id).id}" lane="1" offset="${RT(F(+o.at) - st)}" name="${X2(aniOvName(o))}" start="0s" duration="${RT(Math.max(1, F(+o.at + +o.dur) - F(+o.at)))}"/>`).join('');
@@ -16025,7 +16028,7 @@ function aniWire(m){
     if (ac || cc){ const isOv = !!(ac && ac.classList.contains('aniov')), kind = isOv ? 'ov' : ac ? 'aud' : 'cap', id = isOv ? ac.dataset.aniov : (ac || cc).dataset[ac ? 'aniac' : 'anicc'], o = (isOv ? A.ovs : ac ? A.clips : A.caps).find(q => q.id === id), el = ac || cc; if (!o) return; ANI.sel = {k: kind, id}; m.querySelectorAll('.aniac.sel,.aniov.sel,.anicc.sel,.anicl.sel,.animk.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
       const g0 = tAt(e), a0 = ac ? +o.at || 0 : +o.t, d = isOv ? +o.dur : ac ? aniClipDur(o) : +o.dur, y0 = e.clientY, isAud = kind === 'aud'; let moved = false; aniSeek(g0);
       drag(ev => { const dt = tAt(ev) - g0, dy = ev.clientY - y0; if (!moved && Math.abs(dt * z) < 4 && !(isAud && Math.abs(dy) >= 8)) return; moved = true;
-        if (isAud){ const yy = ev.clientY - tli.getBoundingClientRect().top, tk = yy < ANI_ROW.mus[0] ? 'dlg' : yy < ANI_ROW.sfx[0] ? 'mus' : 'sfx'; if (tk !== o.tk){ o.tk = tk; el.style.top = ANI_ROW[tk][0] + 'px'; el.classList.toggle('off', !aniTkGain(tk)); m.querySelectorAll('.anitk').forEach(r => r.classList.toggle('anidroptk', r.dataset.anitk === tk)); } }
+        if (isAud){ const yy = ev.clientY - tli.getBoundingClientRect().top, tk = yy < ANI_ROW.dlg2[0] ? 'dlg' : yy < ANI_ROW.mus[0] ? 'dlg2' : yy < ANI_ROW.sfx[0] ? 'mus' : 'sfx'; if (tk !== o.tk){ o.tk = tk; el.style.top = ANI_ROW[tk][0] + 'px'; el.classList.toggle('off', !aniTkGain(tk)); m.querySelectorAll('.anitk').forEach(r => r.classList.toggle('anidroptk', r.dataset.anitk === tk)); } }
         if (Math.abs(dt * z) < 4){ if (ac) o.at = a0; return; } let a = Math.max(0, a0 + dt); const sa = aniSnapT(a, id), sb = aniSnapT(a + d, id) - d; a = Math.abs(sa - a) <= Math.abs(sb - a) ? sa : sb; a = Math.max(0, +a.toFixed(2)); if (ac) o.at = a; else o.t = a; el.style.left = (a * z) + 'px'; }); return; }
     if (mk){ const o = A.marks.find(q => q.id === mk.dataset.animk); if (!o) return; ANI.sel = {k: 'mk', id: o.id}; aniSeek(+o.t);
       drag(ev => { o.t = +Math.max(0, aniSnapT(tAt(ev), o.id)).toFixed(2); mk.style.left = (o.t * z) + 'px'; }, () => A.marks.sort((a, b) => a.t - b.t)); return; }
