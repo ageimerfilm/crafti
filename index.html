@@ -373,7 +373,7 @@ table.sl tr.scene-break td{border-top:2px solid var(--ink)}
 .dayhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:8px 12px;background:var(--ink);color:#FFFFFF;border-left:5px solid var(--brand);cursor:pointer;border:0;width:100%;text-align:left;font-size:13px}
 .dayhead b{font-family:var(--f-script);font-size:15px;letter-spacing:.03em}
 .dayhead .st{font-family:var(--f-data);font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
-.dayhead .over{background:var(--brand);color:var(--ink);border-radius:10px;padding:0 8px;font-size:12px;font-weight:600}
+.dayhead .over{background:#F5A524;color:#2A1A00;border-radius:10px;padding:0 8px;font-size:12px;font-weight:600}
 .dayblk.un .dayhead{background:var(--desk);color:var(--ink)}
 .strips{display:flex;flex-direction:column;min-height:40px}
 .strip{padding:5px 10px 5px 6px;background:var(--sc);color:var(--s-ink);border-top:1px solid var(--s-rule);font-size:13px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -4204,7 +4204,7 @@ function renderBoard(D, sd){
   const CF = castConflicts(D);
   const days = sd.days.map((d, idx) => {
     const t = dayTotals(d, D), sel = S.schedSel && S.schedSel.t === 'day' && S.schedSel.id === d.id;
-    const over = [t.e8 > tgt ? `${fmt8(t.e8 - tgt)} pg over` : '', t.setups > stg ? `${t.setups - stg} setups over` : ''].filter(Boolean);
+    const over = [t.e8 > tgt ? `${fmt8(t.e8 - tgt)} pg over` : '', t.setups > stg ? `${t.setups - stg} setup${t.setups - stg === 1 ? '' : 's'} over` : ''].filter(Boolean);
     return `<section class="dayblk${sel ? ' sel' : ''}">
       <button type="button" class="dayhead" data-day="${d.id}"><b>${esc(dayLabel(d, idx))}</b>
         <span class="st">${fmt8(t.e8)} pg · ${t.n} scene${t.n === 1 ? '' : 's'} · ${t.setups} setup${t.setups === 1 ? '' : 's'}${d.crew ? ' · call ' + esc(fmtTime(d.crew)) : ''}${(() => { const s = daySun(d, D); return s ? ` · ☀ ${clock(s.rise)}–${clock(s.set)}` : ''; })()}</span>
@@ -4630,7 +4630,7 @@ function renderSchedInspector(){
   <div class="insp">
     <p class="prose" style="margin:0"><b>${sd.days.length}</b> shoot day${sd.days.length === 1 ? '' : 's'} · <b>${fmt8(tot - un)}</b> of ${fmt8(tot)} pages scheduled · <b>${D.unscheduled.length}</b> scene${D.unscheduled.length === 1 ? '' : 's'} left</p>
     <p class="prose">Each strip is a scene, colored the way paper stripboards are: white for interior day, yellow for exterior day, blue for interior night, green for exterior night and pink for dawn or dusk. Drag strips between days. Click a strip or a day banner to edit it.</p>
-    <p class="prose">Cast numbers come from your Cast tags in Breakdown mode. Setups come from your coverage lines. Day banners turn amber when a day goes over the page or setup target.</p>
+    <p class="prose">Cast numbers come from your Cast tags in Breakdown mode. Setups come from your coverage lines. A day that goes over the page or setup target gets an amber tag on its banner saying by how much.</p>
     <p class="prose">Locations group scenes by the first part of the heading. Call sheets pull scenes, cast, locations and department notes from the day you pick.</p>
   </div>`;
 }
@@ -8430,7 +8430,11 @@ $('#prod').addEventListener('click', e => {
   if (t.id === 'dlTakesCsv'){ logCsv(); }
 });
 $('#prod').addEventListener('change', e => {
-  if (e.target.dataset && e.target.dataset.ldone){ snapshot(); const L = logStore(), id = e.target.dataset.ldone; L.setup[id] = L.setup[id] || {}; L.setup[id].done = e.target.checked; changed(); }
+  if (e.target.dataset && e.target.dataset.ldone){ snapshot(); const L = logStore(), id = e.target.dataset.ldone; L.setup[id] = L.setup[id] || {}; L.setup[id].done = e.target.checked;
+    const p = prodStore(), sh = p.shot[id];
+    if (e.target.checked && !sh){ const tk = takesOf(id).filter(x => x.day).pop(); p.shot[id] = {t: stampNow(), day: (tk && tk.day) || (pickDay() || {}).id || '', log: true}; delete p.skip[id]; }
+    else if (!e.target.checked && sh && sh.log) delete p.shot[id];
+    changed(); }
 });
 
 document.addEventListener('change', e => { if (e.target.dataset && 'sides' in e.target.dataset){ sched().settings.sidesLayout = e.target.value; persist(); toast(e.target.value === 'two' ? 'Sides will print two pages per landscape sheet.' : 'Sides will print one script page per sheet.'); } });
@@ -15061,6 +15065,7 @@ document.addEventListener('keydown', e => {
 const EDITION = 'pro';
 /* version number and what's new; newest first */
 const APP_LOG = EDITION === 'pro' ? [
+  ['6.33', 'December 15, 2026', ['Stripboard: a day over its page or setup target now gets an amber tag on its banner, and it reads 1 setup over instead of 1 setups over', 'Set log: checking Setup complete now counts that setup as shot, so Progress and Next up on Today move with it. Unchecking it takes the mark off again']],
   ['6.32', 'December 14, 2026', ['Animatic: a new animatic now starts with an empty timeline instead of every storyboard frame laid out in order. Click shots to add them, or press Record cuts and click shots as the dialogue plays. Start over from the storyboard still lays them all out if you want that', 'Animatic: a second Dialogue track under the first, with its own volume, mute, solo, files and mic recording. Drag a sound clip up or down to move it between tracks; both go out as their own tracks in Export for editing']],
   ['6.31', 'December 9, 2026', ['Fixed: exporting a PDF (like the lined script) no longer fails with “WinAnsi cannot encode” when a script or a field holds a tab, an emoji or another unusual character. Those characters are swapped for the closest plain ones in the PDF']],
   ['6.30', 'November 25, 2026', ['Lining works on a phone: with the Line tool, tap the first line a shot covers, then the last one (it can be on a later page). One finger always scrolls the script, and two fingers zoom it', 'Lining on a phone: tap a line to open its setup in a panel at the bottom, with buttons to move the line, its start or its end one text line at a time. Handles are bigger, and Go to scene jumps straight to a scene', 'Fixed: on phones, the phase bar stays at the very bottom of the screen on every page, including short ones like Reviews, Background and Continuity photos, and pages no longer bounce when you scroll past the top']],
