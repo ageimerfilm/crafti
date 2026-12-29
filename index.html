@@ -111,6 +111,437 @@ body.rvshared #rvPage{position:fixed;inset:0;z-index:210;background:var(--desk,#
 <meta name="description" content="Keep things moving: the production tool kit from script to release.">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<script>(function(){try{var t=localStorage.getItem('filmtk:theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})()</script>
+<style id="nightCss">
+/* Night mode: a dark theme. Variables first, then the lighter colors written straight into the rules above, turned dark. Script pages stay paper-white (dimmed); stripboard strips keep the industry color code. */
+html[data-theme="dark"]{color-scheme:dark;
+  --desk:#121418; --panel:#1A1D23; --raised:#22262E; --ink:#E7EAEE; --muted:#9AA4AF; --rule:#2E343E;
+  --brand:#1F4FA8; --brand-ink:#F2F5FA; --brand-deep:#8DB4FA;
+  --accent:#5B9BFF; --accent-ink:#E7EAEE; --accent-soft:#1B2B47;
+  --ok:#5CC48A; --ok-soft:#163023; --warn:#E39A4F; --warn-soft:#38270F; --gap:#F0625D;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 22px rgba(0,0,0,.45); --sel-line:#3E6BB8}
+html[data-theme="dark"] header.top{border-bottom-color:#06070A}
+html[data-theme="dark"] .page{filter:brightness(.88)}
+html[data-theme="dark"] img{opacity:.96}
+html[data-theme="dark"] :is(.tstat.main,.dayhead,.trpanel,.toast,.permbar,table.btab tr.bgrp td,table.daily tr.fixed td,table.shots tr.runh td){background:#262C36;border-color:#38404C}
+html[data-theme="dark"] .dayblk.un .dayhead{background:var(--desk)}
+.themeBtn{min-width:38px;padding-inline:9px;font-size:16px;line-height:1}
+@media (max-width:600px){#themeBtn{display:none}}
+html[data-theme="dark"] .rvkind{background:var(--accent-soft,#0F1B34)}
+html[data-theme="dark"] .rvv{background:#202226;color:#B8B8B8}
+html[data-theme="dark"] .rvv-ok,html[data-theme="dark"] .rvv-approve{background:#223228;color:#93DCB2}
+html[data-theme="dark"] .rvv-flag,html[data-theme="dark"] .rvv-pass{background:#2E1212;color:#E98D86}
+html[data-theme="dark"] .rvv-hold{background:#433513;color:#EDCB82}
+html[data-theme="dark"] body.rvshared #rvPage{background:var(--desk,#191B20)}
+html[data-theme="dark"] .rvp-h{background:#2A303A}
+html[data-theme="dark"] .rvp-frame{background:#2A303A}
+html[data-theme="dark"] .rvp-ext{color:#171717}
+html[data-theme="dark"] .rvp-ext .note{color:#606060}
+html[data-theme="dark"] .rvp-card img{background:#333333}
+html[data-theme="dark"] .rvchip[aria-pressed="true"][data-rvv="ok"],html[data-theme="dark"] .rvchip[aria-pressed="true"][data-rvv="approve"]{background:#223228;border-color:#41AA5E;color:#93DCB2}
+html[data-theme="dark"] .rvchip[aria-pressed="true"][data-rvv="flag"],html[data-theme="dark"] .rvchip[aria-pressed="true"][data-rvv="pass"]{background:#2E1212;border-color:#C9302C;color:#E98D86}
+html[data-theme="dark"] .rvchip[aria-pressed="true"][data-rvv="hold"]{background:#433513;border-color:#DCA714;color:#EDCB82}
+html[data-theme="dark"] .rvp-tc{background:#2A303A}
+html[data-theme="dark"] .rvp-st{background:#202226;color:#B8B8B8}
+html[data-theme="dark"] .rvp-st.st-doing{background:#433513;color:#EDCB82}
+html[data-theme="dark"] .rvp-st.st-done{background:#223228;color:#93DCB2}
+html[data-theme="dark"] .rvp-st.st-wont{background:#202226;color:#B8B8B8}
+html[data-theme="dark"] .rvp-st.st-todo{background:#0F1B34;color:#87ADE8}
+html[data-theme="dark"] .rvp-decide .rvp-ans.approved{color:#93DCB2}
+html[data-theme="dark"] .rvp-decide .rvp-ans.changes{color:#E98D86}
+html[data-theme="dark"] .btn.primary{color:#171717}
+html[data-theme="dark"] .btn.primary:hover{background:#2A303A}
+html[data-theme="dark"] .banner{border-bottom:1px solid #08367B}
+html[data-theme="dark"] .unplaced-note{border:1px dashed #D69938;background:#2D230F}
+html[data-theme="dark"] .unplaced-box{border:1px dashed #D69938;background:#2D230F}
+html[data-theme="dark"] .foff{background:#2D230F;color:#EDC282;border:1px dashed #D69938}
+html[data-theme="dark"] .opts button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .lg svg{background:#171717}
+html[data-theme="dark"] .mode button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .cs tr.dgrp td{background:#202226}
+html[data-theme="dark"] .fimg{background:#171717}
+html[data-theme="dark"] .fempty{border:1.5px dashed #3B434D;color:#828990}
+html[data-theme="dark"] .fimg.missing::after{color:#828990;background:#202226}
+html[data-theme="dark"] .flabel{background:#171717}
+html[data-theme="dark"] #skCanvas{background:#171717}
+html[data-theme="dark"] .skcolors button{border:1px solid rgba(223,223,223,.3)}
+html[data-theme="dark"] .bsum{border:1px solid #08367B}
+html[data-theme="dark"] .tstat.over{background:#2E1212}
+html[data-theme="dark"] .hz.on{color:#171717}
+html[data-theme="dark"] ul.ready li.ok button::before{color:#171717}
+html[data-theme="dark"] ul.ready li.todo button{border-color:#0E3974}
+html[data-theme="dark"] .revb{color:#DFDFDF}
+html[data-theme="dark"] .revsw{border:1px solid rgba(223,223,223,.18)}
+html[data-theme="dark"] .scchip.new{border-color:#08367B}
+html[data-theme="dark"] .rbanner{border:1px solid #0E3974}
+html[data-theme="dark"] .rbanner.ok{border-color:#2E5C3F}
+html[data-theme="dark"] .rk.should{border-left-color:#003689}
+html[data-theme="dark"] .rclear{border:1px solid #2E5C3F}
+html[data-theme="dark"] .tipbar{border:1px solid #08367B}
+html[data-theme="dark"] .cconf{background:#2E1212;border:1px solid #721414}
+html[data-theme="dark"] .scchip.on{color:#171717}
+html[data-theme="dark"] .fest.fs-sub{border-top-color:#2160C8}
+html[data-theme="dark"] .pill.late{background:#2E1212}
+html[data-theme="dark"] .still .x{color:#171717}
+html[data-theme="dark"] .bbprev{background:#2A303A}
+html[data-theme="dark"] .bbprev.light{background:#171717;color:#DFDFDF}
+html[data-theme="dark"] .gtrack i.gw-fest{background:#2160C8}
+html[data-theme="dark"] .tdt.over{background:#2E1212}
+html[data-theme="dark"] .tdt.ok{border-color:#2E5C3F}
+html[data-theme="dark"] .stamp.set button{color:#171717}
+html[data-theme="dark"] .bigchk.on{color:#171717}
+html[data-theme="dark"] table.cards tr.cs-risk td,html[data-theme="dark"] table.cards tr.cs-danger td{background:#2E1212}
+html[data-theme="dark"] .scchip.st-done{border-color:#2E5C3F}
+html[data-theme="dark"] .scchip.st-part{border-color:#0E3974}
+html[data-theme="dark"] .pmark.done{color:#171717}
+html[data-theme="dark"] .secbar{background:#171717}
+html[data-theme="dark"] table.ts tr.ot td,html[data-theme="dark"] table.ts tr.short td{background:#2E1212}
+html[data-theme="dark"] .ghint{color:var(--muted,#B8B8B8)}
+html[data-theme="dark"] tr.overrow td{background:#2E1212}
+html[data-theme="dark"] .rollchip[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .rollchip[aria-pressed="true"] small{color:#455261}
+html[data-theme="dark"] .circ-btn.on{background:#171717}
+html[data-theme="dark"] .ttbar{background:#2A303A}
+html[data-theme="dark"] .ttbar.run{box-shadow:inset 0 0 0 3px rgba(0,0,0,.45)}
+html[data-theme="dark"] .ttsu{color:#4F5C6D}
+html[data-theme="dark"] .ttsu select{color:#DFDFDF;background-color:#171717;border-color:#3B3B3B}
+html[data-theme="dark"] .ttbar .btn.ttact{background:#2674F5;border-color:#2674F5;color:#DFDFDF}
+html[data-theme="dark"] .ttbar .btn.ttact:hover{background:#0064FD;border-color:#003A92}
+html[data-theme="dark"] .ttnext{color:#362F27}
+html[data-theme="dark"] .ttnext b{color:#171717}
+html[data-theme="dark"] .ttnext small{color:#7C8997}
+html[data-theme="dark"] .ttbar.run .ttclock{color:#2674F5}
+html[data-theme="dark"] .ttbar .btn.ttcut{background:#171717;color:#DFDFDF;border-color:#3B3B3B}
+html[data-theme="dark"] .ttbar .x{color:#4F5C6D;border:1px solid #717E8D}
+html[data-theme="dark"] .ttbar .x:hover{color:#171717;border-color:#3A4350}
+html[data-theme="dark"] .ttdot{background:#2674F5}
+html[data-theme="dark"] .ttsum{color:var(--brand-deep,#1D4ED9)}
+html[data-theme="dark"] table.takes tr.rolling td{background:color-mix(in srgb,#2674F5 16%,transparent)}
+html[data-theme="dark"] .ttlive{color:#1D4ED9}
+html[data-theme="dark"] .sug{border:1px dashed #0E3A7A}
+html[data-theme="dark"] .itcs{background:var(--ink,#DFDFDF);color:#171717}
+html[data-theme="dark"] .itwarn{border-left:3px solid #CB271B}
+html[data-theme="dark"] .pmark.itm{background:var(--ink,#DFDFDF);color:#171717}
+html[data-theme="dark"] .cs-cs{border:2px solid var(--ink,#DFDFDF)}
+html[data-theme="dark"] table.btab.gear tr.gmissrow td{background:color-mix(in srgb,#DD3131 9%,var(--raised))}
+html[data-theme="dark"] .gmiss{color:#ED8A82}
+html[data-theme="dark"] .gcount.all{color:var(--ok,#96D9B2)}
+html[data-theme="dark"] .afmt button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .gdel:hover{background:#2E1212}
+html[data-theme="dark"] .pill.late{background:#2E1212}
+html[data-theme="dark"] .roll{background:#2A303A}
+html[data-theme="dark"] .roll .ro{color:#74695A}
+html[data-theme="dark"] .roll .rt{color:#171717}
+html[data-theme="dark"] .roll hr{border-top:1px solid #B5B5B5}
+html[data-theme="dark"] .roll h5{color:#2674F5}
+html[data-theme="dark"] .roll .rr span{color:#958E84}
+html[data-theme="dark"] .roll .rr b.open{color:#BCB8B3}
+html[data-theme="dark"] .lookup{border:1px dashed #0E3A7A}
+html[data-theme="dark"] .seg.costv button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] table.dcr tr.grp td{background:#191B20}
+html[data-theme="dark"] .okt{color:#96D9B2}
+html[data-theme="dark"] .slkind{color:var(--accent-ink,#1D4ED9)}
+html[data-theme="dark"] .slstar{color:#4D5966}
+html[data-theme="dark"] .slstar.on{color:#2674F5}
+html[data-theme="dark"] .slans tr.bite td{background:#101F36}
+html[data-theme="dark"] .trtab tr.bite td{background:#101F36}
+html[data-theme="dark"] .trhit mark{background:#132443}
+html[data-theme="dark"] .sgroles button[aria-pressed=true]{color:#171717}
+html[data-theme="dark"] .sgpad{background:#171717}
+html[data-theme="dark"] .sgpad .sgx{color:#8E8478}
+html[data-theme="dark"] .sgpad::after{border-bottom:1.5px solid #3A4350}
+html[data-theme="dark"] .sgpad .sghint{color:#8E8478}
+html[data-theme="dark"] .sgexist{background:#171717}
+html[data-theme="dark"] .ranow{background:#2A303A}
+html[data-theme="dark"] .ranow .muted{color:#828990}
+html[data-theme="dark"] .rasc{color:#004ABB}
+html[data-theme="dark"] .raact{color:#414345}
+html[data-theme="dark"] .bkpwrt .bknear td:last-child{color:#EDB582}
+html[data-theme="dark"] .bkpwrt .bkover td{color:#C9302C}
+html[data-theme="dark"] .bkld.bkover{color:#C9302C}
+html[data-theme="dark"] .crwarn{border:1px solid #E79E32;background:rgba(231,158,50,.1)}
+html[data-theme="dark"] .bktools button[aria-pressed=true]{color:#171717}
+html[data-theme="dark"] .bkstage{background:#171717}
+html[data-theme="dark"] .bkit.bksel>*:not(text){filter:drop-shadow(0 0 3px rgba(38,116,245,.9))}
+html[data-theme="dark"] .bkcols button{border:2px solid #3B3B3B}
+html[data-theme="dark"] .aninum{color:#171717}
+html[data-theme="dark"] .aniswap{color:var(--brand-ink,#171717)}
+html[data-theme="dark"] .anirecdot{color:#171717;background:#C9302C}
+html[data-theme="dark"] .btn.anirecon,html[data-theme="dark"] .animinib.anirecon{background:#C9302C;color:#171717;border-color:#C9302C}
+html[data-theme="dark"] .anitlw{background:#2A303A}
+html[data-theme="dark"] .anihd{background:#2A303A}
+html[data-theme="dark"] .anihr{color:#54422D}
+html[data-theme="dark"] .anihr b{color:#867159}
+html[data-theme="dark"] .anitk input[type=range]{accent-color:#2674F5}
+html[data-theme="dark"] .anims{border:1px solid #827A70;color:#867159}
+html[data-theme="dark"] .anims.on{background:#2674F5;border-color:#2674F5;color:#171717}
+html[data-theme="dark"] .animinib{border:1px solid #827A70;color:#54422D}
+html[data-theme="dark"] .animinib:hover{border-color:#8C3E08}
+html[data-theme="dark"] .anitk.anidroptk{box-shadow:inset 3px 0 0 rgba(0,0,0,.45);background:#AFA396}
+html[data-theme="dark"] .anifile:focus-within{outline:2px solid #56442E}
+html[data-theme="dark"] .aniadd{background:#A69F96;color:#54422D;border:1px solid #827A70}
+html[data-theme="dark"] .anitli{background:linear-gradient(#DCD9D5 0 22px,#CDC8D6 22px 58px,#D7D3CE 58px 132px,#DCD9D5 132px 162px,#D7D3CE 162px 212px,#D7D3CE 212px 262px,#DAD7D2 262px 312px,#D7D3CE 312px 362px,#DCD9D5 362px)}
+html[data-theme="dark"] .aniruler{border-bottom:1px solid #A69F96}
+html[data-theme="dark"] .anitick{color:#988E83;border-left:1px solid #91887E}
+html[data-theme="dark"] .aniior{background:rgba(38,116,245,.28)}
+html[data-theme="dark"] .anicl{background:#A69F96 center/cover no-repeat;border:1px solid #EDEDED}
+html[data-theme="dark"] .anicl b{color:#171717}
+html[data-theme="dark"] .anicl .anitt{color:#171717}
+html[data-theme="dark"] .animv{color:#F26F14}
+html[data-theme="dark"] .anitin.dis{background:linear-gradient(to bottom right,rgba(23,23,23,.45) 49%,transparent 51%)}
+html[data-theme="dark"] .anicl.black{background:#2A303A}
+html[data-theme="dark"] .anicl.title{background:#2A303A}
+html[data-theme="dark"] .anicl.miss{background:repeating-linear-gradient(45deg,#CE9999 0 8px,#E1C0C0 8px 16px)}
+html[data-theme="dark"] .anicl.on{box-shadow:inset 0 0 0 2px rgba(0,0,0,.45)}
+html[data-theme="dark"] .anih{background:linear-gradient(90deg,transparent,rgba(23,23,23,.55))}
+html[data-theme="dark"] .aniac{background:#2A303A}
+html[data-theme="dark"] .aniac b{color:#171717;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+html[data-theme="dark"] .aniac[style*="top:214px"]{background:#2A303A}
+html[data-theme="dark"] .aniac[style*="top:264px"]{background:#2A303A}
+html[data-theme="dark"] .aniov{background:#8B82B3 center/cover no-repeat}
+html[data-theme="dark"] .aniov.txt{background:#5D4F9A}
+html[data-theme="dark"] .aniov b{color:#171717;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+html[data-theme="dark"] .aniov:hover .aniel,html[data-theme="dark"] .aniov:hover .anier{background:rgba(23,23,23,.35)}
+html[data-theme="dark"] .aniseg button[aria-pressed="true"]{color:var(--brand-ink,#171717)}
+html[data-theme="dark"] .anicc{background:#3B3327;color:#E4DFD6}
+html[data-theme="dark"] .aniac:hover .aniel,html[data-theme="dark"] .aniac:hover .anier,html[data-theme="dark"] .anicc:hover .aniel,html[data-theme="dark"] .anicc:hover .anier{background:rgba(23,23,23,.35)}
+html[data-theme="dark"] .animk{background:#EFB52B}
+html[data-theme="dark"] .animk.pv{background:#172D4F}
+html[data-theme="dark"] .animk.sel{background:#2674F5}
+html[data-theme="dark"] .aniph{background:#2674F5}
+html[data-theme="dark"] .anidrop{background:#F26F14}
+html[data-theme="dark"] .anistage{background:#2A303A}
+html[data-theme="dark"] .anicap{color:#171717}
+html[data-theme="dark"] .anisc{color:#171717}
+html[data-theme="dark"] .anith{background:#2A303A}
+html[data-theme="dark"] .vbars i{background:var(--accent,#2674F5)}
+html[data-theme="dark"] .vrdock{background:#2A303A}
+html[data-theme="dark"] .vrwrap video{background:#2A303A}
+html[data-theme="dark"] .vrside{color:#171717}
+html[data-theme="dark"] .vrside .fld span{color:#4D5966}
+html[data-theme="dark"] .vrside .btn.ghost{color:#171717;border-color:#787878}
+html[data-theme="dark"] .vrside .muted{color:#828990}
+html[data-theme="dark"] .vrside select{background:#171717}
+html[data-theme="dark"] .eptag{background:#2A303A}
+html[data-theme="dark"] table.crew.btab tr.ar-no td{background:#2E1212}
+html[data-theme="dark"] table.crew.btab.petab tr.pesec td{background:#2A303A}
+html[data-theme="dark"] table.petab tr.pesec input{color:#171717;border-color:#888888}
+html[data-theme="dark"] table.petab tr.pesec input::placeholder{color:#8D8D8D}
+html[data-theme="dark"] .petab tr.pesec .muted{color:#004ABB}
+html[data-theme="dark"] .petab tr.pesec .x{color:#171717}
+html[data-theme="dark"] .daychips button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .cs{background:#171717;color:#DFDFDF}
+html[data-theme="dark"] .cs input,html[data-theme="dark"] .cs textarea{color:#DFDFDF}
+html[data-theme="dark"] .cs input:focus,html[data-theme="dark"] .cs textarea:focus{border-color:#2674F5;background:#0D192C}
+html[data-theme="dark"] .cs input::placeholder,html[data-theme="dark"] .cs textarea::placeholder{color:#828990}
+html[data-theme="dark"] .cs-top{border:1.5px solid #DFDFDF}
+html[data-theme="dark"] .cs-top>div+div{border-left:1.5px solid #DFDFDF}
+html[data-theme="dark"] .cs-top .mid{background:#101F36}
+html[data-theme="dark"] .cs-co{color:#1D4ED9 !important}
+html[data-theme="dark"] .cs-k{color:#B2B7BE}
+html[data-theme="dark"] .cs th{background:#2A303A}
+html[data-theme="dark"] .cs .empty{color:#B2B7BE}
+@media (max-width:700px){html[data-theme="dark"] .cs-top>div+div{border-top:1.5px solid #DFDFDF}}
+html[data-theme="dark"] .mbboards button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .mbstagebox{background:#21262C repeating-conic-gradient(#36322D 0 25%,#21262C 0 50%) 0 0/22px 22px}
+html[data-theme="dark"] .mbstage.edit{box-shadow:0 2px 16px rgba(0,0,0,.45)}
+html[data-theme="dark"] .mbstage.show{box-shadow:0 10px 40px rgba(0,0,0,.45)}
+html[data-theme="dark"] .mbh{background:#171717}
+html[data-theme="dark"] .mblock{background:#171717}
+html[data-theme="dark"] .mbcap{color:#171717}
+html[data-theme="dark"] .mbcap small{color:rgba(23,23,23,.78)}
+html[data-theme="dark"] .mbpcap{color:#C8C8C8}
+html[data-theme="dark"] .mbpcap small{color:#797979}
+html[data-theme="dark"] .mbsw[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(0,0,0,.45) inset}
+html[data-theme="dark"] .mbpi img{background:#252525}
+html[data-theme="dark"] .modal.mbp{background:#2A303A}
+html[data-theme="dark"] .mbph span{color:#004ABB}
+html[data-theme="dark"] .mbph em{color:#625649}
+html[data-theme="dark"] .mbp .btn{background:#2A303A}
+html[data-theme="dark"] .pb-received{background:#40B271}
+html[data-theme="dark"] .pb-pledged{background:#67B381}
+html[data-theme="dark"] .pb-deferred{background:#EAA800}
+html[data-theme="dark"] .cf-in{background:#40B271}
+html[data-theme="dark"] .cf-out{background:#C9302C}
+html[data-theme="dark"] table.prcash tr.prshoot td{background:#2D230F}
+html[data-theme="dark"] .dlaflags span{background:#3B2A17;color:#EDC682}
+html[data-theme="dark"] .dlahead{background:#2A303A}
+html[data-theme="dark"] .dlaverb[class*="fam-"]{color:#171717}
+html[data-theme="dark"] .dlachip{background:#171717}
+html[data-theme="dark"] .dlachip:hover,html[data-theme="dark"] .dlachip:focus-visible{color:#171717}
+html[data-theme="dark"] .cloudst.warn{color:#ED8A82}
+html[data-theme="dark"] .cloudbar{background:#171717}
+html[data-theme="dark"] .cloudwho .clwho.same{background:#3B2A17;outline:1px solid #885113}
+html[data-theme="dark"] .permrow.off>span:first-child{text-decoration-color:rgba(237,237,237,.25)}
+html[data-theme="dark"] .permseg label:has(input:checked){color:#171717}
+html[data-theme="dark"] .permseg label.pm-edit:has(input:checked){color:var(--brand-ink,#171717)}
+html[data-theme="dark"] .permseg label.pm-hide:has(input:checked){background:#828990}
+html[data-theme="dark"] .accbar{border-left-color:#D8490D}
+html[data-theme="dark"] button.armed{background:#C9302C !important;color:#171717 !important;border-color:#C9302C !important}
+html[data-theme="dark"] .brief{border-left:4px solid #EA8000}
+html[data-theme="dark"] .brief.given{border-left-color:#40B271}
+html[data-theme="dark"] .brhz li{border-left:3px solid #EA8000}
+html[data-theme="dark"] .mvbar{background:#3B2A17;color:#EDC682}
+html[data-theme="dark"] .csrev{background:#101F36;border:2px solid #1D4ED9;color:#EDAF82}
+html[data-theme="dark"] tr.dly-problem td,html[data-theme="dark"] tr.dly-reshoot td{background:#3B2A17}
+html[data-theme="dark"] tr.wkbad td{background:#2E1212}
+html[data-theme="dark"] .dlytag.dly-select{color:#93DCB2}
+html[data-theme="dark"] .dlytag.dly-problem,html[data-theme="dark"] .dlytag.dly-reshoot{color:#EDB582}
+html[data-theme="dark"] .pwtop.pw-light b{color:#96D9B2}
+html[data-theme="dark"] .pwtop.pw-mid b{color:#EAC185}
+html[data-theme="dark"] .pwtop.pw-heavy b{color:#C9302C}
+html[data-theme="dark"] .scsum.warn{background:#3B2A17;color:#EDC382}
+html[data-theme="dark"] .scsum.ok{background:#223228;color:#93DCB2}
+html[data-theme="dark"] .wlockchk.warn{background:#3B2A17;color:#EDC682}
+html[data-theme="dark"] .wlockchk.ok{background:#223228;color:#93DCB2}
+html[data-theme="dark"] .rgrow.st-need{border-left-color:#EA8000}
+html[data-theme="dark"] .rgrow.st-done{border-left-color:#40B271}
+html[data-theme="dark"] .wdrafts button[aria-pressed="true"]{border-color:#08367B}
+html[data-theme="dark"] .wpagewrap{background:#312E29}
+html[data-theme="dark"] .wpage{background:#171717;box-shadow:0 1px 3px rgba(0,0,0,.45),0 8px 30px rgba(0,0,0,.45);color:#DFDFDF}
+html[data-theme="dark"] .wbrk{border-top:1px dashed #50483E}
+html[data-theme="dark"] .wbrk span{background:#171717;color:#7E8893}
+html[data-theme="dark"] .wsug{background:#171717}
+html[data-theme="dark"] .w-section{border-bottom:1px dashed #743E1A}
+html[data-theme="dark"] .w-section::after{color:#7C8997}
+html[data-theme="dark"] .wview button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .wbbar.over i{background:#C9302C}
+html[data-theme="dark"] .whandle{color:#7C8997}
+html[data-theme="dark"] .wor.sec{background:#2A303A}
+html[data-theme="dark"] .wor.sec .whandle{color:#7E8893}
+html[data-theme="dark"] .wor.sec .wsecst{color:#4F5C6D}
+html[data-theme="dark"] .wor.sec .x{color:#4F5C6D}
+html[data-theme="dark"] .wor.sec .btn.ghost{color:#171717}
+html[data-theme="dark"] .wlvsel{border:1px solid #717E8D;color:#4F5C6D}
+html[data-theme="dark"] .wlvsel option{color:#DFDFDF}
+html[data-theme="dark"] .wor.sec .wsecin{border-color:#717E8D;color:#171717}
+html[data-theme="dark"] .x.armed{color:#C9302C}
+html[data-theme="dark"] .wcsec{background:#2A303A}
+html[data-theme="dark"] .wcsec .wsecin{border-color:#717E8D;color:#171717}
+html[data-theme="dark"] .wcsec .wsecst{color:#4F5C6D}
+html[data-theme="dark"] .wcsec .x{color:#4F5C6D}
+html[data-theme="dark"] .wcsec .whandle{color:#7E8893}
+html[data-theme="dark"] .wcard{background:#171717;box-shadow:0 1px 2px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 23px,#0F1B34 23px 24px)}
+html[data-theme="dark"] .wcard header{background:#171717;border-bottom:1.5px solid #711B1B}
+html[data-theme="dark"] .wcmeta,html[data-theme="dark"] .wcchars,html[data-theme="dark"] .wcard footer{background:#171717}
+html[data-theme="dark"] .wor.sec .x,html[data-theme="dark"] .wcsec .x{border:1px solid #717E8D}
+html[data-theme="dark"] .pxbar i.over{background:#C9302C}
+html[data-theme="dark"] .pxfilt button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] table.pxt.scn tr.es-dropped td{background:#2E1212}
+html[data-theme="dark"] table.pxt.scn tr.es-trim td,html[data-theme="dark"] table.pxt.scn tr.es-moved td,html[data-theme="dark"] table.pxt.scn tr.es-merged td{background:#0D192B}
+html[data-theme="dark"] .pxtk{background:#101F36;color:#1D4ED9}
+html[data-theme="dark"] table.pxt tr.ad-in td,html[data-theme="dark"] table.pxt tr.cl-signed td{background:#17261B}
+html[data-theme="dark"] .pxtone.ok{background:#223228;border-color:#2E5C3E}
+html[data-theme="dark"] .pxtone.miss{background:#0E192F;border-color:#0A3579;color:#1D4ED9}
+html[data-theme="dark"] .pxqc.ok{border-left-color:#40B271}
+html[data-theme="dark"] table.pxt.vfx tr.vx-final td{background:#17261B}
+html[data-theme="dark"] table.pxt.vfx tr.late td{background:#2E1212}
+html[data-theme="dark"] .pxdot{background:#C9302C}
+html[data-theme="dark"] .recbar .pxdot.paused{background:#7E8893}
+html[data-theme="dark"] .pxrecbtn .pxdot{background:#171717}
+html[data-theme="dark"] .recbar{background:#2A303A;box-shadow:0 8px 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.45)}
+html[data-theme="dark"] .recclock{color:#2674F5}
+html[data-theme="dark"] .reclev{background:#A59D96}
+html[data-theme="dark"] .reclev i{background:#41AA5E}
+html[data-theme="dark"] .recmk{color:#4F5C6D !important}
+html[data-theme="dark"] .recbar .btn{color:#171717;border-color:#7D7772}
+html[data-theme="dark"] .recbar .btn.primary{background:#2674F5;border-color:#2674F5;color:#DFDFDF}
+html[data-theme="dark"] .recbar .recstop{background:#171717;color:#DFDFDF;border-color:#3B3B3B}
+html[data-theme="dark"] .pxrecmiss{color:#1D4ED9}
+html[data-theme="dark"] .pxmark{border:1px solid #0A3579;background:#0E192F;color:#1D4ED9}
+html[data-theme="dark"] .pxmark:hover{background:#11203A}
+html[data-theme="dark"] .pxconsent{background:#0D192B;border:1px solid #0A3579}
+html[data-theme="dark"] table.pxt.props tr.pr-ready td{background:#17261B}
+html[data-theme="dark"] table.fbt tr.ov td{background:#0D192B}
+html[data-theme="dark"] .pprun{background:#2A303A}
+html[data-theme="dark"] .pprun .muted{color:#4F5C6D !important}
+html[data-theme="dark"] .ppclock{color:#98D7A9}
+html[data-theme="dark"] .ppclock.warn{color:#DBB43C}
+html[data-theme="dark"] .ppclock.over{color:#2674F5}
+html[data-theme="dark"] .pprun .btn.ghost{color:#171717}
+html[data-theme="dark"] .ppt.ok{color:#96D9B2}
+html[data-theme="dark"] .ppt.warn{color:#EDCC82}
+html[data-theme="dark"] .ppt.over{color:#C9302C}
+html[data-theme="dark"] table.pps tr.ppcur td{background:#0E192F}
+html[data-theme="dark"] select.anst.s-wip,html[data-theme="dark"] .anbar i.s-wip,html[data-theme="dark"] .anleg i.s-wip{background-color:#0F1B34;border-color:#1B3C73;color:#87ADE8}
+html[data-theme="dark"] select.anst.s-review,html[data-theme="dark"] .anbar i.s-review,html[data-theme="dark"] .anleg i.s-review{background-color:#443C1E;border-color:#816718;color:#EDD082}
+html[data-theme="dark"] select.anst.s-retake,html[data-theme="dark"] .anbar i.s-retake,html[data-theme="dark"] .anleg i.s-retake{background-color:#3B1B17;border-color:#74281D;color:#ED8E82}
+html[data-theme="dark"] select.anst.s-ok,html[data-theme="dark"] .anbar i.s-ok,html[data-theme="dark"] .anleg i.s-ok{background-color:#223228;border-color:#2F6840;color:#93DCB2}
+html[data-theme="dark"] select.anst.s-na,html[data-theme="dark"] .anbar i.s-na,html[data-theme="dark"] .anleg i.s-na{background-color:#202226;border-color:#404244;color:#B2B7BE}
+html[data-theme="dark"] .anscreen{background:#171717}
+html[data-theme="dark"] .anlab,html[data-theme="dark"] .antc{color:#171717}
+html[data-theme="dark"] .anstrip button.on{color:#171717}
+html[data-theme="dark"] .pcard.acc-committed,html[data-theme="dark"] .pcard.acc-filmed{border-left-color:#41AA5E}
+html[data-theme="dark"] .npsheet .nptype{background:var(--paper,#171717)}
+html[data-theme="dark"] .pcstats .bad{color:#ED8A82}
+html[data-theme="dark"] .pcstats .warn{color:#EDB582}
+html[data-theme="dark"] .pcstats .ok{color:#96D9B2}
+html[data-theme="dark"] .pcsw{border:2px solid #3B3B3B}
+html[data-theme="dark"] .pcviewbar .seg button[aria-pressed="true"]{color:#171717}
+html[data-theme="dark"] .pctl{background:#171717}
+html[data-theme="dark"] .pchead{background:#171717}
+html[data-theme="dark"] .pcb.off{color:#4D5966}
+html[data-theme="dark"] .pcb.now{color:#C9302C}
+html[data-theme="dark"] .pclabs,html[data-theme="dark"] .pchead .corner{background:#171717}
+html[data-theme="dark"] .pclab{border-bottom:1px solid #333B48}
+html[data-theme="dark"] .pclab.stage{background:#191B20}
+html[data-theme="dark"] .pclab.bad .pcn{color:#ED8A82}
+html[data-theme="dark"] .pcst{background:#202226;color:#B2B7BE}
+html[data-theme="dark"] .pcst.st-doing{background:#0F1B34;color:#1D4ED9}
+html[data-theme="dark"] .pcst.st-review{background:#443C1E;color:#EDB582}
+html[data-theme="dark"] .pcst.st-hold{background:#2E1212;color:#ED8A82}
+html[data-theme="dark"] .pcst.st-done{background:#223228;color:#96D9B2}
+html[data-theme="dark"] .pclane{border-bottom:1px solid #333B48}
+html[data-theme="dark"] .pclane.stage{background:rgba(25,27,32,.7)}
+html[data-theme="dark"] .pcoff{background:repeating-linear-gradient(135deg,#202226 0 4px,#191B20 4px 8px)}
+html[data-theme="dark"] .pcnow{background:#C9302C}
+html[data-theme="dark"] .pcbar{color:#171717;box-shadow:0 1px 2px rgba(0,0,0,.45)}
+html[data-theme="dark"] .pcbar.late{box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+html[data-theme="dark"] .pcbar.bad{box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 0 4px rgba(0,0,0,.45)}
+html[data-theme="dark"] .pclbl i{background:rgba(23,23,23,.3)}
+html[data-theme="dark"] .pclbl.out i{background:#202226}
+html[data-theme="dark"] .pcms.bad b{outline:2px solid #C9302C}
+html[data-theme="dark"] .pcdue{background:#828990;border:2px solid #3B3B3B}
+html[data-theme="dark"] .pcsum{background:#828990}
+html[data-theme="dark"] .pcshoot{background:#2674F5}
+html[data-theme="dark"] .pcdeps path{stroke:#828990}
+html[data-theme="dark"] .pcdeps path.bad{stroke:#C9302C}
+html[data-theme="dark"] .pcmonth{background:#171717}
+html[data-theme="dark"] .pccell{border-right:1px solid #333B48;border-bottom:1px solid #333B48}
+html[data-theme="dark"] .pccell.off{background:#191B20}
+html[data-theme="dark"] .pccell.pad{background:#191B20}
+html[data-theme="dark"] .pccell.now .pcdn{background:#C9302C;color:#171717}
+html[data-theme="dark"] .pccell.shoot{box-shadow:inset 3px 0 0 rgba(0,0,0,.45)}
+html[data-theme="dark"] .pcsh{color:#EDA182}
+html[data-theme="dark"] .pcchip{background:color-mix(in srgb,var(--c) 18%,#171717)}
+html[data-theme="dark"] .pcchip.bad{outline:2px solid #C9302C}
+html[data-theme="dark"] .pcweek{background:#171717}
+html[data-theme="dark"] .pcwcol{border-right:1px solid #333B48}
+html[data-theme="dark"] .pcwcol.off{background:#191B20}
+html[data-theme="dark"] .pcwcol.now .pcwh b{color:#C9302C}
+html[data-theme="dark"] .pcdaylist li{background:#171717}
+html[data-theme="dark"] .pill.bad{background:#2E1212;color:#ED8A82}
+html[data-theme="dark"] .pcwarn{border:1px solid #870C03;background:#2E1212;color:#E69689}
+html[data-theme="dark"] body.pcshared #pcShare{background:var(--bg,#191B20)}
+html[data-theme="dark"] .pcshare-h{background:#2A303A}
+html[data-theme="dark"] .btn{border-color:#3B434D}
+html[data-theme="dark"] .btn.primary{background:#1D4ED9;color:#171717;border-color:#1D4ED9}
+html[data-theme="dark"] .btn.primary:hover{background:#2248C4;border-color:#2248C4}
+html[data-theme="dark"] .btn.danger{color:#ED8A82}
+html[data-theme="dark"] .tabs button,html[data-theme="dark"] .seg button{color:#AEB6C2}
+html[data-theme="dark"] header.top .btn.primary{background:#2A303A}
+@media (max-width:700px){html[data-theme="dark"] .bnav{box-shadow:0 -2px 10px rgba(0,0,0,.45)}}
+@media (max-width:700px){html[data-theme="dark"] body[data-phase="script"] .bnav [data-bphase="script"],html[data-theme="dark"] body[data-phase="pre"] .bnav [data-bphase="pre"],html[data-theme="dark"] body[data-phase="prod"] .bnav [data-bphase="prod"],html[data-theme="dark"] body[data-phase="post"] .bnav [data-bphase="post"],html[data-theme="dark"] body[data-phase="release"] .bnav [data-bphase="release"],html[data-theme="dark"] body[data-phase="producer"] .bnav [data-bphase="producer"]{box-shadow:inset 0 3px 0 rgba(0,0,0,.45)}}
+html[data-theme="dark"] body.onset .osnav{background:#2A303A}
+html[data-theme="dark"] body.onset .osnav button{color:#7C8795}
+html[data-theme="dark"] body.onset .osnav button[aria-pressed="true"]{color:#171717;box-shadow:inset 0 3px 0 rgba(0,0,0,.45)}
+html[data-theme="dark"] body.onset .ttbar{box-shadow:0 6px 24px rgba(0,0,0,.45)}
+html[data-theme="dark"] body.onset.night{background:#2A303A}
+html[data-theme="dark"] body.onset.night .work,html[data-theme="dark"] body.onset.night .sched,html[data-theme="dark"] body.onset.night #prod{background:#2A303A}
+@media (max-width:700px){html[data-theme="dark"] .lntap:not([hidden]){background:#2A303A;box-shadow:0 6px 20px rgba(0,0,0,.45)}}
+@media (max-width:700px){html[data-theme="dark"] body.lnsel .work[data-mode="lining"] #inspector{box-shadow:0 -8px 28px rgba(0,0,0,.45)}}
+html[data-theme="dark"] .aniempty{color:#9B8F80;border:1px dashed #94897D}
+</style>
 </head>
 <body>
 
@@ -1819,9 +2250,11 @@ body.onset.night .work,body.onset.night .sched,body.onset.night #prod{background
       <summary class="btn" role="button" title="What kind of project this is: it sets which tools you see"><span id="typeLab">Short film</span> ▾</summary>
       <div class="menu-pop typepop" role="radiogroup" aria-label="Project type"><div class="tphead">This project is</div><label><input type="radio" name="ptype" value="narr" data-ptype><span><b>Short film</b><small>A narrative short, from script to festivals</small></span></label><label><input type="radio" name="ptype" value="feature" data-ptype><span><b>Feature film</b><small>A feature-length narrative, with feature budgets and pitch</small></span></label><label><input type="radio" name="ptype" value="doc" data-ptype><span><b>Documentary</b><small>Participants, interviews, shoot log and paper edit; no screenplay needed</small></span></label><label><input type="radio" name="ptype" value="pilot" data-ptype><span><b>TV pilot</b><small>A pilot with its series bible, season plan and pitch</small></span></label><label><input type="radio" name="ptype" value="micro" data-ptype><span><b>Vertical series</b><small>Short 9:16 episodes for phones, with hooks and a posting plan</small></span></label><label><input type="radio" name="ptype" value="ad" data-ptype><span><b>Commercial</b><small>Brief, spots and versions, bid, approvals and usage</small></span></label><label><input type="radio" name="ptype" value="anim" data-ptype><span><b>Animation</b><small>2D, CG or stop-motion: assets, animatic, voice and shots</small></span></label></div>
     </details>
+    <button type="button" class="btn themeBtn" id="themeBtn" aria-pressed="false" title="Night mode" aria-label="Night mode">☾</button>
     <details class="menu" id="projMenu">
       <summary class="btn" role="button">Project ▾</summary>
       <div class="menu-pop">
+        <button type="button" id="themeItem"><span id="themeItemT">Night mode</span><small>Dark colors, easier on the eyes on a dark set</small></button>
         <button type="button" id="newProj">New project…<small>Pick the type and start a blank project</small></button>
         <button type="button" id="saveProj">Save project file<small>Lines, tags and schedule as .json</small></button>
         <button type="button" id="loadProj">Load project file<small>Restore lines onto the open PDF</small></button>
@@ -15065,6 +15498,7 @@ document.addEventListener('keydown', e => {
 const EDITION = 'pro';
 /* version number and what's new; newest first */
 const APP_LOG = EDITION === 'pro' ? [
+  ['6.34', 'December 18, 2026', ["Night mode: a dark theme for the whole app. Tap the moon button at the top, or choose Night mode in the Project menu on a phone. Crafti remembers your choice on this device, and until you pick it follows your system's light or dark setting. Script pages stay paper white, dimmed a little, the stripboard keeps its industry colors, and exports and printouts are unchanged"]],
   ['6.33', 'December 15, 2026', ['Stripboard: a day over its page or setup target now gets an amber tag on its banner, and it reads 1 setup over instead of 1 setups over', 'Set log: checking Setup complete now counts that setup as shot, so Progress and Next up on Today move with it. Unchecking it takes the mark off again']],
   ['6.32', 'December 14, 2026', ['Animatic: a new animatic now starts with an empty timeline instead of every storyboard frame laid out in order. Click shots to add them, or press Record cuts and click shots as the dialogue plays. Start over from the storyboard still lays them all out if you want that', 'Animatic: a second Dialogue track under the first, with its own volume, mute, solo, files and mic recording. Drag a sound clip up or down to move it between tracks; both go out as their own tracks in Export for editing']],
   ['6.31', 'December 9, 2026', ['Fixed: exporting a PDF (like the lined script) no longer fails with “WinAnsi cannot encode” when a script or a field holds a tab, an emoji or another unusual character. Those characters are swapped for the closest plain ones in the PDF']],
@@ -21626,6 +22060,19 @@ setMode(['breakdown', 'schedule', 'plan', 'budget', 'green', 'post', 'release', 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline support is not available:', err)); });
 }
+
+/* Night mode: the button flips light and dark and remembers the choice on this device. Until someone picks, Crafti follows the system setting. */
+(() => {
+  const btn = document.getElementById('themeBtn'), root = document.documentElement, KEY = 'filmtk:theme';
+  const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const item = document.getElementById('themeItem'), itemT = document.getElementById('themeItemT');
+  const show = () => { const dark = root.dataset.theme === 'dark'; itemT.textContent = dark ? 'Day mode' : 'Night mode'; const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = dark ? '#1F4FA8' : '#3B82F6'; btn.textContent = dark ? '☀' : '☾'; btn.title = btn.ariaLabel = dark ? 'Day mode' : 'Night mode'; btn.setAttribute('aria-pressed', String(dark)); };
+  const flip = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {} show(); };
+  btn.addEventListener('click', flip);
+  item.addEventListener('click', () => { flip(); const d = item.closest('details'); if (d) d.open = false; });
+  if (mq && mq.addEventListener) mq.addEventListener('change', e => { let saved = null; try { saved = localStorage.getItem(KEY); } catch (er) {} if (saved !== 'dark' && saved !== 'light') { root.dataset.theme = e.matches ? 'dark' : 'light'; show(); } });
+  show();
+})();
 </script>
 </body>
 </html>
